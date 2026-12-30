@@ -2,25 +2,25 @@
     ============================================================================
      SCRIPT BANANA  •  GITHUB RAW LOADER
     ============================================================================
-     1. Push the repo (ScriptBanana.lua, loader.lua, README.md, CHANGELOG.md, docs/)
-        to GitHub.
-     2. Replace USERNAME and REPO below with your GitHub username and repository.
-     3. Paste this file (or its raw URL) into your executor and run.
+     Repo     : https://github.com/spidergau/Script-Banana
+     Usage    : loadstring(game:HttpGet("<raw-url-cua-loader.lua>"))()
+     Direct   : loadstring(game:HttpGet("https://raw.githubusercontent.com/spidergau/Script-Banana/main/ScriptBanana.lua"))()
 
      Supported downloaders: game:HttpGetAsync, game:HttpGet.
      Supported script runners: loadstring / loadstring(game:HttpGet(...))().
     ============================================================================
 ]]
 
-local USERNAME = "YOUR_GITHUB_USERNAME"
-local REPO = "ScriptBanana"
-local BRANCH = "main"
+local USERNAME = "spidergau"
+local REPO = "Script-Banana"
+local BRANCHES = { "main", "master" }
 
-local URLS = {
-    string.format("https://raw.githubusercontent.com/%s/%s/%s/ScriptBanana.lua", USERNAME, REPO, BRANCH),
-    string.format("https://cdn.jsdelivr.net/gh/%s/%s@%s/ScriptBanana.lua", USERNAME, REPO, BRANCH),
-    string.format("https://raw.githack.com/%s/%s/%s/ScriptBanana.lua", USERNAME, REPO, BRANCH),
-}
+local URLS = {}
+for _, branch in ipairs(BRANCHES) do
+    URLS[#URLS + 1] = string.format("https://raw.githubusercontent.com/%s/%s/%s/ScriptBanana.lua", USERNAME, REPO, branch)
+    URLS[#URLS + 1] = string.format("https://cdn.jsdelivr.net/gh/%s/%s@%s/ScriptBanana.lua", USERNAME, REPO, branch)
+    URLS[#URLS + 1] = string.format("https://raw.githack.com/%s/%s/%s/ScriptBanana.lua", USERNAME, REPO, branch)
+end
 
 local function fetchSource(url)
     local ok, body = pcall(function()

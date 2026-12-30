@@ -42,12 +42,12 @@ ScriptBanana/
 Cách 1 — dán thẳng:
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/USERNAME/ScriptBanana/main/ScriptBanana.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/spidergau/Script-Banana/main/ScriptBanana.lua"))()
 ```
 
 Cách 2 — dùng `loader.lua` (có fallback jsDelivr + raw.githack):
 
-1. Sửa `USERNAME` và `REPO` ở đầu `loader.lua`.
+1. `loader.lua` đã điền sẵn `USERNAME = "spidergau"`, `REPO = "Script-Banana"` (fallback nhánh `main`/`master`).
 2. Dán `loadstring(game:HttpGet("<raw-url-cua-loader.lua>"))()` vào executor.
 
 ### Đưa lên GitHub
@@ -58,14 +58,14 @@ git init
 git add .
 git commit -m "Script Banana v1.0.0"
 git branch -M main
-git remote add origin https://github.com/USERNAME/ScriptBanana.git
+git remote add origin https://github.com/spidergau/Script-Banana.git
 git push -u origin main
 ```
 
-Sau khi push, thay `USERNAME` (và `REPO` nếu đặt tên khác) trong `loader.lua`. Link raw chính thức:
+Sau khi push, đường dẫn raw chính thức (repo phải để **Public**):
 
 ```
-https://raw.githubusercontent.com/USERNAME/ScriptBanana/main/ScriptBanana.lua
+https://raw.githubusercontent.com/spidergau/Script-Banana/main/ScriptBanana.lua
 ```
 
 ### Theme Studio
@@ -130,10 +130,10 @@ Chi tiết JSON, slot màu, preset, font: xem [`docs/THEME.md`](docs/THEME.md).
 ### Quick start
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/USERNAME/ScriptBanana/main/ScriptBanana.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/spidergau/Script-Banana/main/ScriptBanana.lua"))()
 ```
 
-Or edit `USERNAME` / `REPO` at the top of `loader.lua` and run it.
+The bundled `loader.lua` is preconfigured for `spidergau/Script-Banana` (make the repo **Public** first), then run it.
 
 ### Push to GitHub
 
@@ -143,7 +143,7 @@ git init
 git add .
 git commit -m "Script Banana v1.0.0"
 git branch -M main
-git remote add origin https://github.com/USERNAME/ScriptBanana.git
+git remote add origin https://github.com/spidergau/Script-Banana.git
 git push -u origin main
 ```
 
